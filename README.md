@@ -1,4 +1,23 @@
-# echo
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="echo -- Match brand squats by sound, not spelling."/></picture>
+</p>
+
+<p align="center">
+  <a href="#where-it-fits"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-where-it-fits.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-where-it-fits-light.svg"/><img src="./brand/readme/nav-where-it-fits.svg" alt="Where It Fits"/></picture></a>&nbsp;
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-quick-start.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-quick-start-light.svg"/><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></picture></a>&nbsp;
+  <a href="#the-precision-choice"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-precision-choice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-precision-choice-light.svg"/><img src="./brand/readme/nav-precision-choice.svg" alt="Precision Choice"/></picture></a>&nbsp;
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-layout-light.svg"/><img src="./brand/readme/nav-layout.svg" alt="Layout"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-primary-secondary-keys.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-primary-secondary-keys-light.svg"/><img src="./brand/readme/card-primary-secondary-keys.svg" width="48.8%" alt="Primary &amp; Secondary Keys"/></picture></a>&nbsp;
+  <a href="#where-it-fits"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-edits-glyphs-sound.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-edits-glyphs-sound-light.svg"/><img src="./brand/readme/card-edits-glyphs-sound.svg" width="48.8%" alt="Edits, Glyphs &amp; Sound"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 Phonetic squat detection for Go — **reduce a label to a phonetic code and match on
 the sound, not the spelling**, so `fone`/`phone`, `kwik`/`quick`, `zoom`/`zoem` all
@@ -16,13 +35,31 @@ echo.Sounds("paypal", "microsoft") // false
 echo.Keys("Schmidt")               // ["XMT" "SMT"]   — the keys to index a brand list by
 ```
 
-## Where it fits
+<!-- markframe:block:sec-fits:start -->
+<a id="where-it-fits"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-fits.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-fits-light.svg"/><img src="./brand/readme/section-sec-fits.svg" width="100%" alt="01 -- Where It Fits"/></picture>
+</p>
+<!-- markframe:block:sec-fits:end -->
 
-| Axis | Repo | Distance |
-|---|---|---|
-| edits | [`snare`](https://github.com/netstar-labs/snare) | Damerau-Levenshtein |
-| glyphs | [`unmask`](https://github.com/netstar-labs/unmask) | UTS-39 skeleton |
-| **sound** | **`echo`** | **Double Metaphone / Soundex** |
+<!-- markframe:block:echo-axes-table:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/table-echo-axes-table.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/table-echo-axes-table-light.svg"/><img src="./brand/readme/table-echo-axes-table.svg" width="100%" alt="TABLE 1 — THE THREE COMPLEMENTARY BRAND-NAME MATCHING AXES"/></picture>
+</p>
+
+<details>
+<summary>Copy as Markdown</summary>
+
+| Axis | Package | Method |
+| :--- | :--- | :--- |
+| `edits` | `snare` | Damerau-Levenshtein (OSA) |
+| `glyphs` | `unmask` | UTS-39 confusable skeleton |
+| `sound` | `echo` | Double Metaphone / Soundex |
+
+<sub>TABLE 1 — THE THREE COMPLEMENTARY BRAND-NAME MATCHING AXES</sub>
+
+</details>
+<!-- markframe:block:echo-axes-table:end -->
 
 A brand monitor scores a candidate on all three and combines the terms; echo is one
 term. Feed it the caller-normalised registrable label — echo keys off the ASCII
@@ -30,7 +67,12 @@ letters only, so scattered punctuation is transparent (`p.h.o.n.e` keys like
 `phone`) — but fold leet/homoglyph substitutions upstream first, since a digit
 replacing a letter is dropped, not read as that letter.
 
-## Quick start
+<!-- markframe:block:sec-quickstart:start -->
+<a id="quick-start"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-quickstart.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-quickstart-light.svg"/><img src="./brand/readme/section-sec-quickstart.svg" width="100%" alt="02 -- Quick Start"/></picture>
+</p>
+<!-- markframe:block:sec-quickstart:end -->
 
 ```go
 s := echo.Sounds("fone", "phone")     // true
@@ -53,7 +95,12 @@ go run ./app/echo sounds fone phone             # exit 0 if they sound alike, 1 
 printf 'night\nnite\n' | go run ./app/echo phon # words on stdin
 ```
 
-## The precision choice
+<!-- markframe:block:sec-precision:start -->
+<a id="the-precision-choice"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-precision.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-precision-light.svg"/><img src="./brand/readme/section-sec-precision.svg" width="100%" alt="03 -- The Precision Choice"/></picture>
+</p>
+<!-- markframe:block:sec-precision:end -->
 
 `Sounds` matches on the **Double Metaphone** keys any-to-any (primary or secondary,
 either side). It deliberately does **not** fold `Soundex` into the match: Soundex is
@@ -61,7 +108,12 @@ a coarser four-slot bucket, and mixing it in would trade the precision this dete
 exists to provide for false positives. `Soundex` is exported as its own coder for
 callers who want that bucketing explicitly.
 
-## Documentation
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="04 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 - **Start here** — [docs/introduction.md](docs/introduction.md) ·
   [docs/executive-summary.md](docs/executive-summary.md)
@@ -69,7 +121,12 @@ callers who want that bucketing explicitly.
 - **Operations** — [docs/userguide.md](docs/userguide.md)
 - **Examples** — [example/README.md](example/README.md)
 
-## Layout
+<!-- markframe:block:sec-layout:start -->
+<a id="layout"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-layout-light.svg"/><img src="./brand/readme/section-sec-layout.svg" width="100%" alt="05 -- Layout"/></picture>
+</p>
+<!-- markframe:block:sec-layout:end -->
 
 | File | Purpose |
 |---|---|
@@ -87,3 +144,11 @@ all noted as later refinements, not the smallest capability. See
 
 Go module `github.com/netstar-labs/echo`. Standard library only. Build standalone
 with `GOWORK=off`.
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>

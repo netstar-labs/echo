@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "echo",
+    "eyebrow": "NETSTAR LABS  ·  PHONETIC MATCHING",
+    "headline": [
+      "Match brand squats",
+      "by sound, not spelling."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Double Metaphone and NARA Soundex for Go with zero dependencies — catch fone/phone, kwik/quick, and zoom/zoem homophones in O(1).",
+    "chips": [
+      { "label": "Go 1.24+", "accent": "cyan" },
+      { "label": "0 Deps", "accent": "teal" },
+      { "label": "Double Metaphone", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "PHONETIC AXIS",
+      "left": { "title": "LABEL", "sub": "ASCII" },
+      "center": { "title": "METAPHONE", "sub1": "primary key", "sub2": "+ secondary" },
+      "right": { "title": "SOUNDS", "sub": "O(1) hit" },
+      "status": "snare · unmask · echo (sound)",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Where It Fits", "url": "#where-it-fits", "accent": "cyan" },
+    { "label": "Quick Start", "url": "#quick-start", "accent": "blue" },
+    { "label": "Precision Choice", "url": "#the-precision-choice", "accent": "amber" },
+    { "label": "Documentation", "url": "#documentation", "accent": "teal" },
+    { "label": "Layout", "url": "#layout", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "DOUBLE METAPHONE  ·  O(1) INDEX",
+      "title": "Primary & Secondary Keys",
+      "accent": "cyan",
+      "url": "#quick-start",
+      "lines": "Forks multi-pronunciation labels into up to two keys via Keys(label) so brand-set lookups run in constant time.",
+      "footer": "METAPHONE.GO  ·  APP/ECHO CLI"
+    },
+    {
+      "eyebrow": "PRECISION FIRST  ·  THREE AXES",
+      "title": "Edits, Glyphs & Sound",
+      "accent": "teal",
+      "url": "#where-it-fits",
+      "lines": "Pairs with snare (edit distance) and unmask (UTS-39 glyphs) while keeping coarser Soundex opt-in only.",
+      "footer": "ECHO.GO  ·  ZERO EXTERNAL DEPS"
+    }
+  ],
+  "blocks": {
+    "sec-fits": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "where-it-fits",
+      "index": "01",
+      "eyebrow": "THREE-AXIS MATCHER FAMILY",
+      "title": "Where It Fits",
+      "meta": "SNARE · UNMASK · ECHO",
+      "accent": "cyan"
+    },
+    "echo-axes-table": {
+      "type": "table",
+      "variant": "booktabs",
+      "caption": "TABLE 1 — THE THREE COMPLEMENTARY BRAND-NAME MATCHING AXES",
+      "copy_fallback": true,
+      "columns": [
+        { "label": "Axis", "style": "mono" },
+        { "label": "Package", "style": "mono" },
+        { "label": "Method", "style": "sans" }
+      ],
+      "rows": [
+        ["edits", "snare", "Damerau-Levenshtein (OSA)"],
+        ["glyphs", "unmask", "UTS-39 confusable skeleton"],
+        ["sound", "echo", "Double Metaphone / Soundex"]
+      ]
+    },
+    "sec-quickstart": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "quick-start",
+      "index": "02",
+      "eyebrow": "GO LIBRARY & CLI",
+      "title": "Quick Start",
+      "meta": "APP/ECHO · PHON · SOUNDS",
+      "accent": "blue"
+    },
+    "sec-precision": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "the-precision-choice",
+      "index": "03",
+      "eyebrow": "WHY SOUNDEX STAYS OPT-IN",
+      "title": "The Precision Choice",
+      "meta": "DOUBLE METAPHONE ANY-TO-ANY",
+      "accent": "amber"
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "04",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/",
+      "accent": "teal"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "05",
+      "eyebrow": "SOURCE MAP",
+      "title": "Layout",
+      "meta": "ECHO.GO · METAPHONE.GO · CLI",
+      "accent": "violet"
+    }
+  }
+}
